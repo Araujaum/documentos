@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuários - Sistema de Documentos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <button class="sidebar-toggle">☰</button>
+                <div class="logo-section">
+                    <span class="emoji">📄</span>
+                    <h2>DocSystem</h2>
+                </div>
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar">
+                        <span class="emoji">👤</span>
+                    </div>
+                    <div class="user-details">
+                        <strong id="userName">Carregando...</strong>
+                        <span class="user-role" id="userRole">Carregando...</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="emoji">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                
+                <a href="clientes.html" class="nav-item">
+                    <span class="emoji">👥</span>
+                    <span>Clientes</span>
+                </a>
+                
+                <a href="documentos.html" class="nav-item">
+                    <span class="emoji">📝</span>
+                    <span>Documentos</span>
+                </a>
+                
+                <a href="templates.html" class="nav-item">
+                    <span class="emoji">📑</span>
+                    <span>Templates</span>
+                </a>
+
+                <div class="nav-section master-only">
+                    <div class="nav-section-title">Administração</div>
+                    <a href="empresas.html" class="nav-item">
+                        <span class="emoji">🏢</span>
+                        <span>Empresas</span>
+                    </a>
+                    <a href="usuarios.html" class="nav-item active">
+                        <span class="emoji">👨‍💼</span>
+                        <span>Usuários</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn btn-secondary btn-block">
+                    <span class="emoji">🚪</span>
+                    Sair do Sistema
+                </button>
+            </div>
+        </div>
+
+        <!-- Overlay para mobile -->
+        <div class="sidebar-overlay"></div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header class="content-header">
+                <div class="header-left">
+                    <button class="mobile-sidebar-toggle">☰</button>
+                    <div>
+                        <h1>Gestão de Usuários</h1>
+                        <div class="breadcrumb">Cadastro e gerenciamento de usuários</div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="addUsuarioBtn" class="btn btn-primary">
+                        <span class="emoji">➕</span>
+                        Novo Usuário
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <div id="usuariosList" class="cards-grid">
+                    <!-- Usuários serão carregados aqui -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para adicionar usuário -->
+    <div id="modalUsuario" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Novo Usuário</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="usuarioForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="usuarioNome">Nome *</label>
+                            <input type="text" id="usuarioNome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="usuarioEmail">Email *</label>
+                            <input type="email" id="usuarioEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="usuarioSenha">Senha *</label>
+                            <input type="password" id="usuarioSenha" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="usuarioEmpresa">Empresa *</label>
+                            <select id="usuarioEmpresa" required>
+                                <option value="">Selecione uma empresa</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Criar Usuário</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('modalUsuario')">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/usuarios.js"></script>
+</body>
+</html>

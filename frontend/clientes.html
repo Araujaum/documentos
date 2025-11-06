@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - Sistema de Documentos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <button class="sidebar-toggle">☰</button>
+                <div class="logo-section">
+                    <span class="emoji">📄</span>
+                    <h2>DocSystem</h2>
+                </div>
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar">
+                        <span class="emoji">👤</span>
+                    </div>
+                    <div class="user-details">
+                        <strong id="userName">Carregando...</strong>
+                        <span class="user-role" id="userRole">Carregando...</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="emoji">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                
+                <a href="clientes.html" class="nav-item active">
+                    <span class="emoji">👥</span>
+                    <span>Clientes</span>
+                </a>
+                
+                <a href="documentos.html" class="nav-item">
+                    <span class="emoji">📝</span>
+                    <span>Documentos</span>
+                </a>
+                
+                <a href="templates.html" class="nav-item">
+                    <span class="emoji">📑</span>
+                    <span>Templates</span>
+                </a>
+
+                <div class="nav-section master-only">
+                    <div class="nav-section-title">Administração</div>
+                    <a href="empresas.html" class="nav-item">
+                        <span class="emoji">🏢</span>
+                        <span>Empresas</span>
+                    </a>
+                    <a href="usuarios.html" class="nav-item">
+                        <span class="emoji">👨‍💼</span>
+                        <span>Usuários</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn btn-secondary btn-block">
+                    <span class="emoji">🚪</span>
+                    Sair do Sistema
+                </button>
+            </div>
+        </div>
+
+        <!-- Overlay para mobile -->
+        <div class="sidebar-overlay"></div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header class="content-header">
+                <div class="header-left">
+                    <button class="mobile-sidebar-toggle">☰</button>
+                    <div>
+                        <h1>Gestão de Clientes</h1>
+                        <div class="breadcrumb">Cadastro e gerenciamento de clientes</div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="addClienteBtn" class="btn btn-primary">
+                        <span class="emoji">➕</span>
+                        Novo Cliente
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <div class="toolbar">
+                    <div class="search-box">
+                        <span class="emoji">🔍</span>
+                        <input type="text" id="searchClientes" placeholder="Buscar cliente...">
+                    </div>
+                    
+                    <div class="toolbar-actions">
+                        <button id="deleteMultipleBtn" class="btn btn-danger" disabled>
+                            <span class="emoji">🗑️</span>
+                            Excluir Selecionados
+                        </button>
+                        <button id="duplicateMultipleBtn" class="btn btn-success" disabled>
+                            <span class="emoji">📋</span>
+                            Duplicar Selecionados
+                        </button>
+                    </div>
+                </div>
+
+                <div id="clientesList" class="cards-grid">
+                    <!-- Clientes serão carregados aqui -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para adicionar/editar cliente -->
+    <div id="modalCliente" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalClienteTitle">Novo Cliente</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="clienteForm">
+                    <div class="form-grid" id="clienteFields">
+                        <div class="form-group">
+                            <label for="nome">Nome *</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cpf">CPF *</label>
+                            <input type="text" id="cpf" name="cpf" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="telefone">Telefone</label>
+                            <input type="text" id="telefone" name="telefone">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="endereco">Endereço</label>
+                            <textarea id="endereco" name="endereco" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Salvar Cliente</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('modalCliente')">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/clientes.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema de Documentos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <button class="sidebar-toggle">☰</button>
+                <div class="logo-section">
+                    <span class="emoji">📄</span>
+                    <h2>DocSystem</h2>
+                </div>
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar">
+                        <span class="emoji">👤</span>
+                    </div>
+                    <div class="user-details">
+                        <strong id="userName">Carregando...</strong>
+                        <span class="user-role" id="userRole">Carregando...</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">
+                    <span class="emoji">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                
+                <a href="clientes.html" class="nav-item">
+                    <span class="emoji">👥</span>
+                    <span>Clientes</span>
+                </a>
+                
+                <a href="documentos.html" class="nav-item">
+                    <span class="emoji">📝</span>
+                    <span>Documentos</span>
+                </a>
+                
+                <a href="templates.html" class="nav-item">
+                    <span class="emoji">📑</span>
+                    <span>Templates</span>
+                </a>
+
+                <!-- Apenas para Master -->
+                <div class="nav-section master-only">
+                    <div class="nav-section-title">Administração</div>
+                    <a href="empresas.html" class="nav-item">
+                        <span class="emoji">🏢</span>
+                        <span>Empresas</span>
+                    </a>
+                    <a href="usuarios.html" class="nav-item">
+                        <span class="emoji">👨‍💼</span>
+                        <span>Usuários</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn btn-secondary btn-block">
+                    <span class="emoji">🚪</span>
+                    Sair do Sistema
+                </button>
+            </div>
+        </div>
+
+        <!-- Overlay para mobile -->
+        <div class="sidebar-overlay"></div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header class="content-header">
+                <div class="header-left">
+                    <button class="mobile-sidebar-toggle">☰</button>
+                    <div>
+                        <h1>Dashboard</h1>
+                        <div class="breadcrumb">Painel Principal</div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <span id="currentTime"></span>
+                </div>
+            </header>
+
+            <div class="content">
+                <div class="welcome-section">
+                    <h2>Bem-vindo ao Sistema de Documentos</h2>
+                    <p>Gerencie clientes, templates e documentos de forma eficiente</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <span class="emoji">👥</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total de Clientes</h3>
+                            <div class="stat-number" id="totalClientes">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <span class="emoji">📑</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Templates</h3>
+                            <div class="stat-number" id="totalTemplates">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <span class="emoji">🏢</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Empresa</h3>
+                            <div class="stat-text" id="empresaNome">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h3>Ações Rápidas</h3>
+                    <div class="actions-grid">
+                        <a href="clientes.html" class="action-card">
+                            <span class="emoji">➕</span>
+                            <span>Adicionar Cliente</span>
+                        </a>
+                        
+                        <a href="documentos.html" class="action-card">
+                            <span class="emoji">⚡</span>
+                            <span>Gerar Documentos</span>
+                        </a>
+                        
+                        <a href="templates.html" class="action-card">
+                            <span class="emoji">📤</span>
+                            <span>Upload Template</span>
+                        </a>
+                        
+                        <a href="empresas.html" class="action-card master-only">
+                            <span class="emoji">🏢</span>
+                            <span>Nova Empresa</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script>
+        // Atualizar informações do usuário
+        document.addEventListener('DOMContentLoaded', function() {
+            const usuario = JSON.parse(localStorage.getItem('usuario'));
+            if (usuario) {
+                document.getElementById('userName').textContent = usuario.nome;
+                document.getElementById('userRole').textContent = usuario.role === 'master' ? '👑 Master' : '👤 Usuário';
+                document.getElementById('empresaNome').textContent = usuario.empresa_nome || 'Master';
+                
+                if (usuario.role === 'master') {
+                    document.body.classList.add('user-master');
+                }
+            }
+
+            // Atualizar hora atual
+            function updateTime() {
+                const now = new Date();
+                document.getElementById('currentTime').textContent = now.toLocaleString('pt-BR');
+            }
+            updateTime();
+            setInterval(updateTime, 1000);
+
+            // Carregar estatísticas
+            loadStats();
+        });
+
+        async function loadStats() {
+            try {
+                const token = localStorage.getItem('token');
+                
+                // Carregar clientes
+                const clientesResponse = await fetch('/api/clientes', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (clientesResponse.ok) {
+                    const clientes = await clientesResponse.json();
+                    document.getElementById('totalClientes').textContent = clientes.length;
+                }
+
+                // Carregar templates
+                const templatesResponse = await fetch('/api/templates', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (templatesResponse.ok) {
+                    const templates = await templatesResponse.json();
+                    document.getElementById('totalTemplates').textContent = templates.length;
+                }
+            } catch (error) {
+                console.error('Erro ao carregar estatísticas:', error);
+            }
+        }
+    </script>
+</body>
+</html>
