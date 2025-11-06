@@ -1,26 +1,27 @@
 // Controle do sidebar retrátil
 document.addEventListener('DOMContentLoaded', () => {
-	// Toggle desktop collapsed
+	// Elements
 	const sidebar = document.querySelector('.sidebar');
 	const sidebarToggle = document.querySelector('.sidebar-toggle');
-	const mobileToggle = document.querySelectorAll('.mobile-sidebar-toggle');
+	const mobileToggles = document.querySelectorAll('.mobile-sidebar-toggle');
 	const overlay = document.querySelector('.sidebar-overlay');
+	const logoutBtn = document.getElementById('logoutBtn');
 
+	// Restore collapsed state
+	try {
+		if (localStorage.getItem('sidebarCollapsed') === '1') sidebar.classList.add('collapsed');
+	} catch (e) {}
+
+	// Desktop toggle
 	if (sidebarToggle) {
 		sidebarToggle.addEventListener('click', () => {
 			sidebar.classList.toggle('collapsed');
-			// store preference
-			try { localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed') ? '1' : '0'); } catch(e){}
+			try { localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed') ? '1' : '0'); } catch (e) {}
 		});
 	}
 
-	// Restore state
-	try {
-		if (localStorage.getItem('sidebarCollapsed') === '1') sidebar.classList.add('collapsed');
-	} catch(e){}
-
-	// Mobile toggle / overlay
-	mobileToggle.forEach(btn => {
+	// Mobile toggles open/close
+	mobileToggles.forEach(btn => {
 		btn.addEventListener('click', () => {
 			sidebar.classList.toggle('active');
 			if (overlay) overlay.classList.toggle('active');
@@ -31,35 +32,34 @@ document.addEventListener('DOMContentLoaded', () => {
 		overlay.classList.remove('active');
 	});
 
-	// Highlight active nav item based on pathname
-	const path = window.location.pathname.split('/').pop() || 'index.html';
+	// Highlight active nav-item based on pathname
+	const path = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
 	document.querySelectorAll('.sidebar-nav .nav-item').forEach(a => {
-		const href = a.getAttribute('href');
+		const href = (a.getAttribute('href') || '').toLowerCase();
 		if (!href) return;
-		if (href === path || (href === 'index.html' && (path === '' || path === '/'))) {
+		if (href.endsWith(path) || (href === 'index.html' && (path === '' || path === 'index.html'))) {
 			a.classList.add('active');
 		} else {
 			a.classList.remove('active');
 		}
 	});
 
-	// Mostrar info do usuário (se não já populado)
+	// Populate user info if available
 	const usuario = window.auth && window.auth.getUsuario && window.auth.getUsuario();
 	if (usuario) {
-		const nameEl = document.getElementById('userName');
-		const roleEl = document.getElementById('userRole');
-		if (nameEl) nameEl.textContent = usuario.nome || usuario.email || 'Usuário';
-		if (roleEl) roleEl.textContent = usuario.role === 'master' ? '👑 Master' : '👤 Usuário';
+		const userNameEl = document.getElementById('userName');
+		const userRoleEl = document.getElementById('userRole');
+		if (userNameEl) userNameEl.textContent = usuario.nome || usuario.email || 'Usuário';
+		if (userRoleEl) userRoleEl.textContent = usuario.role === 'master' ? '👑 Master' : '👤 Usuário';
 		if (usuario.role === 'master') document.body.classList.add('user-master');
 	}
 
 	// Logout
-	const logoutBtn = document.getElementById('logoutBtn');
 	if (logoutBtn) logoutBtn.addEventListener('click', () => {
 		if (window.auth && window.auth.logout) window.auth.logout();
 	});
 
-	// Modal close buttons (some pages have modal-close buttons)
+	// Close modal buttons
 	document.querySelectorAll('.modal-close').forEach(btn => {
 		btn.addEventListener('click', (e) => {
 			const modal = e.target.closest('.modal');

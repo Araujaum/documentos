@@ -1,4 +1,4 @@
-// auth.js - Gerenciamento de autenticação
+// auth.js - Gerenciamento de autenticação (token + usuário + notificações)
 (function () {
     // Helpers para notificações simples
     function createNotification(message, type = 'success') {
@@ -18,11 +18,7 @@
             localStorage.setItem('token', token);
         },
         getUsuario() {
-            try {
-                return JSON.parse(localStorage.getItem('usuario') || 'null');
-            } catch (e) {
-                return null;
-            }
+            try { return JSON.parse(localStorage.getItem('usuario') || 'null'); } catch (e) { return null; }
         },
         setUsuario(user) {
             localStorage.setItem('usuario', JSON.stringify(user));
@@ -75,45 +71,28 @@
             const userRoleEl = document.getElementById('userRole');
             if (userNameEl) userNameEl.textContent = usuario.nome || usuario.email || 'Usuário';
             if (userRoleEl) userRoleEl.textContent = usuario.role === 'master' ? '👑 Master' : '👤 Usuário';
-            if (usuario.role === 'master') {
-                document.body.classList.add('user-master');
-            }
+            if (usuario.role === 'master') document.body.classList.add('user-master');
         }
 
         // Logout button
         const logoutBtn = document.getElementById('logoutBtn');
-        if (logoutBtn) {
-            logoutBtn.addEventListener('click', () => {
-                window.auth.logout();
-            });
-        }
+        if (logoutBtn) logoutBtn.addEventListener('click', () => window.auth.logout());
     });
 })();
 
-// Funções auxiliares globais para abrir/fechar modais (definidas apenas UMA vez)
+// Globals for modals (used by other scripts)
 window.openModal = function(modalId) {
     const modal = document.getElementById(modalId);
     if (modal) modal.style.display = 'block';
 };
-
 window.closeModal = function(modalId) {
     const modal = document.getElementById(modalId);
     if (modal) modal.style.display = 'none';
 };
-
-// Fechar modal ao clicar fora (definido apenas UMA vez)
 window.addEventListener('click', function(e) {
-    if (e.target.classList && e.target.classList.contains('modal')) {
-        e.target.style.display = 'none';
-    }
+    if (e.target.classList && e.target.classList.contains('modal')) e.target.style.display = 'none';
 });
-
-// Fechar modal com ESC (definido apenas UMA vez)
 document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-        document.querySelectorAll('.modal').forEach(modal => {
-            modal.style.display = 'none';
-        });
-    }
+    if (e.key === 'Escape') document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
 });
 

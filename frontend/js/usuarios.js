@@ -4,10 +4,8 @@ class UsuariosManager {
         this.usuarios = [];
         this.empresas = [];
 
-        // Verificar se usuário é master
         const usuario = window.auth.getUsuario();
         if (!usuario || usuario.role !== 'master') {
-            // redirect se não for master
             window.location.href = '/dashboard';
             return;
         }
@@ -30,6 +28,8 @@ class UsuariosManager {
             e.preventDefault();
             this.criarUsuario();
         });
+
+        // modal close handled globally in auth.js/sidebar.js
     }
 
     async loadEmpresas() {
@@ -91,11 +91,9 @@ class UsuariosManager {
         `).join('');
     }
 
-    abrirModalUsuario(usuario = null) {
-        // abrir modal para criação (não implementamos edição por enquanto)
+    abrirModalUsuario() {
         const form = document.getElementById('usuarioForm');
         if (form) form.reset();
-        // garantir empresas carregadas
         if (this.empresas.length === 0) this.loadEmpresas();
         openModal('modalUsuario');
     }
@@ -129,7 +127,7 @@ class UsuariosManager {
             }
 
             window.auth.showNotification('Usuário criado com sucesso');
-            this.fecharModalUsuario();
+            closeModal('modalUsuario');
             this.loadUsuarios();
         } catch (e) {
             console.error(e);
@@ -137,24 +135,12 @@ class UsuariosManager {
         }
     }
 
-    editarUsuario(id) {
-        // função reservada para futura implementação de edição
-        window.auth.showNotification('Edição de usuário em desenvolvimento', 'warning');
-    }
-
     async deletarUsuario(id) {
-        if (!confirm('Excluir usuário? Esta ação não pode ser desfeita.')) return;
+        if (!confirm('Excluir usuário?')) return;
         try {
             const token = window.auth.getToken();
-            const res = await fetch(`/api/usuarios/${id}`, {
-                method: 'DELETE',
-                headers: { 'Authorization': `Bearer ${token}` }
-            });
-            if (!res.ok) {
-                const err = await res.json();
-                window.auth.showNotification(err.error || 'Erro ao excluir usuário', 'error');
-                return;
-            }
+            const res = await fetch(`/api/usuarios/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } });
+            if (!res.ok) { const err = await res.json(); window.auth.showNotification(err.error || 'Erro ao excluir usuário', 'error'); return; }
             window.auth.showNotification('Usuário excluído');
             this.loadUsuarios();
         } catch (e) {
@@ -170,12 +156,10 @@ class UsuariosManager {
     }
 }
 
-// Inicializar gerenciador de usuários
 document.addEventListener('DOMContentLoaded', () => {
     window.usuariosManager = new UsuariosManager();
 });
 
-// Funções globais (mantidas para compatibilidade)
 function closeUsuarioModal() {
     if (window.usuariosManager) window.usuariosManager.fecharModalUsuario();
 }
